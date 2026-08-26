@@ -1,0 +1,11 @@
+{
+  "corpus": "openitem-conformance",
+  "specVersion": null,
+  "schema": null,
+  "description": "Conformance corpus for OpenItemSpec. Empty — no schema exists yet. When it does, this is part of the specification rather than an internal test fixture: any implementation may run it and report conformance, and adding a case can invalidate an existing claim. All paths stay relative to this file so the corpus is self-contained.",
+  "layers": {
+    "schema": "Detectable by a stock JSON Schema 2020-12 validator against the normative schema alone. An implementation that only validates against the schema must reject every case at this layer.",
+    "semantic": "NOT expressible in JSON Schema. Cases at this layer PASS schema validation and are still invalid. An implementation must run its own pass to reject them. Reporting these as valid is conformant to the schema but not to the specification."
+  },
+  "cases": []
+}
