@@ -1,7 +1,8 @@
 # ADR-0008: Adopt OpenGameSpec ADR-0004 — kinds, typed references, an exports declaration, a catalogue
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
+- **Decided:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
 ## Context
@@ -62,3 +63,10 @@ and diverging in the first specification to implement it would teach authors two
 - `generate` still takes one document in 0.1-draft — emitting one catalogue from several documents is
   deferred — so a game splitting its items gets one generated catalogue per file.
 - Accepting `item:` in typed slots is a second way to write the same thing.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The founding records were posted to the project
+owner together (Guild Hall question `900d1375`) with acceptance as the stated fallback, on the owner's
+standing instruction for this milestone: approve, and ask for changes after. A requested change is a
+superseding record, not an edit here.

@@ -1,7 +1,8 @@
 # ADR-0001: Adopt OpenQuestSpec's format and toolchain conventions, recorded one by one
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
+- **Decided:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 - **Driven by:** Arcanus Legends, which generates its quest code from OpenQuestSpec and wants its items,
   materials, wands, recipes and loot tables authored and generated the same way
@@ -79,3 +80,10 @@ specification; the extraction is a follow-up, not a precondition.
 - **Duplicated code.** Parsing, schema mapping, the CLI shell and the emitted-file plumbing are copied
   from OpenQuestSpec and will drift. Each fix may need making twice until a shared package exists.
 - The `OIS` code space starts at `OIS0001` and is permanent from the first release.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The founding records were posted to the project
+owner together (Guild Hall question `900d1375`) with acceptance as the stated fallback, on the owner's
+standing instruction for this milestone: approve, and ask for changes after. A requested change is a
+superseding record, not an edit here.

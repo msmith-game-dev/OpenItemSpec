@@ -1,7 +1,8 @@
 # ADR-0004: Stack size, prices and currencies are data; weight, equip slots and durability are not
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
+- **Decided:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
 ## Context
@@ -63,3 +64,10 @@ additive change in a later draft.
 - One currency per price will not survive a game with gold *and* tokens on the same item.
 - `buy` and `sell` are named from the player's side of the counter; some readers will read them the
   other way. The prose defines them and the generated code documents them.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The founding records were posted to the project
+owner together (Guild Hall question `900d1375`) with acceptance as the stated fallback, on the owner's
+standing instruction for this milestone: approve, and ask for changes after. A requested change is a
+superseding record, not an edit here.

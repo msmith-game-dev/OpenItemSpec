@@ -1,7 +1,8 @@
 # ADR-0006: Recipes and loot tables are kinds of this specification, with independent loot rolls
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
+- **Decided:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
 ## Context
@@ -81,3 +82,10 @@ Rejected as the semantics: correlated drops are the bug Arcanus is fixing.
 - **Weighted tables are missing**; many games use them, and their absence will be the first complaint.
 - If crafting later moves to its own specification, `recipe` moves with it and this format has to
   deprecate a kind — a content migration for every adopter, paid once.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The founding records were posted to the project
+owner together (Guild Hall question `900d1375`) with acceptance as the stated fallback, on the owner's
+standing instruction for this milestone: approve, and ask for changes after. A requested change is a
+superseding record, not an edit here.

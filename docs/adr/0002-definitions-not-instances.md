@@ -1,7 +1,8 @@
 # ADR-0002: An item document describes item definitions, never item instances
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
+- **Decided:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
 ## Context
@@ -65,3 +66,10 @@ A tempting middle ground. Rejected because it is an instance list under another 
   the failure this record exists to prevent.
 - Shipped ids become permanent (OpenGameSpec ADR-0004 §7): saves store them, so renaming an item is a
   breaking change for every game that saved it.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The founding records were posted to the project
+owner together (Guild Hall question `900d1375`) with acceptance as the stated fallback, on the owner's
+standing instruction for this milestone: approve, and ask for changes after. A requested change is a
+superseding record, not an edit here.

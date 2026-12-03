@@ -1,7 +1,8 @@
 # ADR-0003: Stats, categories, elements and tags are open kebab-case vocabularies with recommended values
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
+- **Decided:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
 ## Context
@@ -66,3 +67,10 @@ uniqueness structural (as id-keyed maps do, OQS ADR-0011).
 - **A typo is a new stat.** `fire-damge` validates. A game that wants its stats checked needs its own
   list — a closed-validation option is a candidate for a later draft.
 - Tools cannot explain a stat ("+5 fire damage") without the game's help.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The founding records were posted to the project
+owner together (Guild Hall question `900d1375`) with acceptance as the stated fallback, on the owner's
+standing instruction for this milestone: approve, and ask for changes after. A requested change is a
+superseding record, not an edit here.

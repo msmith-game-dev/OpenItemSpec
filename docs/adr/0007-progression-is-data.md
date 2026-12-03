@@ -1,7 +1,8 @@
 # ADR-0007: Item progression is data — XP thresholds, per-level grants and mastery; earning XP is the game's
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
+- **Decided:** 2026-12-03
 - **Deciders:** Project owner (@msmith-game-dev)
 
 ## Context
@@ -69,3 +70,10 @@ wand. Revisit if a game has hundreds of levelled items sharing tables.
 - Per-level grants are explicit even when identical every level — verbose for long tables.
 - Progression that is not XP-shaped (upgrade by materials only) is not expressible except through
   recipes.
+
+## Review notes
+
+Accepted 2026-12-03 without a line-by-line review. The founding records were posted to the project
+owner together (Guild Hall question `900d1375`) with acceptance as the stated fallback, on the owner's
+standing instruction for this milestone: approve, and ask for changes after. A requested change is a
+superseding record, not an edit here.
