@@ -43,6 +43,21 @@ This is a real blocker rather than a courtesy. Items are the thing other specifi
 if this format settles first, the family's reference design gets reverse-engineered from whatever
 this repository happened to choose. The dependency runs in that direction and not the other.
 
+**2026-12-03: a proposal exists, and the block stands until it is accepted.** OpenGameSpec
+[ADR-0004](https://github.com/msmith-game-dev/OpenGameSpec/blob/main/docs/adr/0004-cross-specification-references.md)
+is **Proposed**. If accepted as written, it asks three things of this specification and nothing else
+about its structure:
+
+- **Name the kinds it defines** — at least `item` — and have them allocated in the family registry.
+- **Keep referenceable entities in id-keyed maps** and ship an **exports declaration** beside the
+  schema saying where each kind's ids live, so a quest or dialogue tool can index an item document
+  without understanding it.
+- **Decide whether loot tables are its kind or another specification's.** Arcanus Legends, which
+  pulled the record, needs loot tables, shop stock and wand-recipe materials to point at items; the
+  record deliberately leaves the owner open.
+
+The first four ADRs above can start once ADR-0004 is accepted; each should say how it uses it.
+
 ---
 
 ## The 0.1-draft schema
