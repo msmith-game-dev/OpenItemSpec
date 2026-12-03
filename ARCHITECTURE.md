@@ -1,106 +1,153 @@
 # Architecture
 
-> Last updated: 2026-08-25
->
-> **Not designed yet.** This records the shape the repository takes and the constraints already
-> accepted. It does not describe code, because there is none. Re-run `/architecture` once the schema
-> milestone produces decisions to reconcile against.
+> Last updated: 2026-12-03
 
-OpenItemSpec is intended to be two products in one repository, following the pattern
-[OpenQuestSpec](https://github.com/msmith-game-dev/OpenQuestSpec) established:
+OpenItemSpec is two products in one repository, following the pattern
+[OpenQuestSpec](https://github.com/msmith-game-dev/OpenQuestSpec) established — and, per
+[ADR-0001](docs/adr/0001-adopt-openquestspec-conventions.md), its rules. Where this file is silent,
+OpenQuestSpec's `ARCHITECTURE.md` describes the rule this repository copied.
 
-1. **The specification** — a versioned, language-agnostic format for describing game items. Its
-   normative artifact is a JSON Schema anyone can validate against without running our code.
-2. **The toolchain** — a parser, validator, and template-based code generator. Neither exists.
+1. **The specification** — a versioned, language-agnostic format for item content. Its normative
+   artifacts are a JSON Schema and an exports declaration anyone can use without running our code.
+2. **The toolchain** — parser, validator and template-based code generator.
 
-The specification must be able to outlive any particular implementation of the toolchain. That is
-the difference between publishing a format and publishing a tool.
+The specification must be able to outlive any implementation of the toolchain.
 
-**One constraint is specific to this repository:** items are what other specifications reference. A
-quest reward, a loot drop, a shop entry, and a dialogue check all point at an item. That makes this
-format's stability a dependency for the rest of the family, and it is the reason the schema milestone
-is blocked rather than merely unstarted.
+**ADR numbering.** `ADR-00NN` means this repository's records. `OQS ADR-00NN` means an OpenQuestSpec
+record — adopted here by ADR-0001 unless stated. `OpenGameSpec ADR-00NN` means a family record.
 
----
+## Build status
+
+| Package | Status | What is there |
+|---|---|---|
+| `packages/schema` | **Shipped** 2026-12-03 | Schema 2020-12, exports declaration, `SPECIFICATION.md`, 39-case corpus |
+| `packages/core` | **Shipped** 2026-12-03 | Parse, schema, SEM-1..5 across a catalogue, open/closed references, normalize. Pure |
+| `packages/generators` | **Shipped** 2026-12-03 | Unity target. Golden files; opt-in compile-and-run test |
+| `packages/cli` | **Shipped** 2026-12-03 | `openitem validate [--closed] [--format json]`, `openitem generate unity` |
+
+## Place in the OpenGameSpec family
+
+Authority runs one way: this repository is authoritative for every rule about item documents; the
+umbrella's `docs/openitem/README.md` describes and never defines. **A release here is not finished
+until `docs/specs.json` and `docs/openitem/README.md` in `../OpenGameSpec` are updated in one
+commit** — a stale registry entry fails no build, it publishes something false.
+
+The kinds this specification defines — `currency`, `item`, `recipe`, `loot-table` — are allocated to
+it in the registry (OpenGameSpec ADR-0004). Adding a kind is a registry change as well as a schema
+change.
 
 ## Folder structure
 
 ```
 packages/
-  schema/       The normative JSON Schema and specification prose.
-                ZERO runtime dependencies, so third parties can validate documents in
-                any language without our toolchain.
-                Contains no TypeScript logic — only .json schemas, .md prose, and the
-                conformance corpus.
-                Currently: SPECIFICATION.md as a placeholder, and an empty corpus.
-
-  <future>/     A pure core, then generators. Neither has a milestone yet, because
-                both depend on a schema that does not exist.
-
-docs/adr/       Why this specification is the way it is. Empty.
-examples/       Complete, valid documents. Empty.
+  schema/      openitem-0.1-draft.schema.json, openitem-0.1-draft.exports.json,
+               SPECIFICATION.md, corpus/. ZERO dependencies, no TypeScript.
+  core/        Parse -> schema -> semantic (catalogue) -> normalize. PURE.
+  generators/  templates/unity/*.hbs + src/unity/ (view model, naming, literals).
+               golden/ — committed output for every valid corpus case;
+               test/dotnet/ — the C# behaviour harness.
+  cli/         argv, files, terminal output, exit codes. The only package
+               permitted fs, process and console.
+examples/      arcanus-legends.json and its committed generated output
+scripts/       corpus runner, schema meta-check, core purity, legal files.
+               No validation logic of their own
+docs/adr/      eight records, all accepted
 ```
 
-`tsconfig.base.json` is present and the pnpm workspace is wired, so the first package to arrive needs
-no build archaeology. There is deliberately **no root `tsconfig.json` and no `typecheck` script**: a
-solution file with no references is not a valid TypeScript project, and a typecheck that inspects
-nothing would report green while proving nothing. Both return with the first package.
+Dependency direction is strictly one-way: `cli → generators → core → schema`.
 
----
+## Layer rules
 
-## Constraints already accepted
+As OpenQuestSpec (OQS ADR-0003, 0005, 0007, 0008), with these specifics:
 
-Not open questions. These come from the family or from the licence, and changing one is an ADR.
+- **`schema`** holds the exports declaration beside the schema. `core` imports it to find where each
+  kind lives, so the declaration is exercised by every run rather than published untested.
+- **`core`** validates a **catalogue** — a list of documents — not a single document
+  (`validateCatalogue`; `parseAndValidate` is a catalogue of one). Semantic rules run only once every
+  document has passed the schema, so no reference is reported as dangling because of an unrelated
+  schema error elsewhere. Unchecked references (kinds of other specifications) are returned as data;
+  `closed: true` turns them into `OIS0013` diagnostics. That decision lives in `core`, not in the
+  CLI.
+- **`generators`** make every choice in the view model (`src/unity/view-model.ts`), including list
+  separators and the one multi-line layout helper; templates only place and iterate.
+- **`cli`** passes every readable file to `core` as one catalogue. `generate` takes exactly one
+  document in 0.1-draft.
 
-| Constraint | Consequence |
-|---|---|
-| Apache 2.0 | Third parties may implement this without asking. The express patent grant is the point. |
-| DCO sign-off | Enforced in CI. Retrofitting provenance onto existing contributors is the expensive path. |
-| The schema is normative | Prose describes the schema. Where they disagree, the prose is the bug. |
-| The corpus is part of the specification | Adding a case can invalidate someone's conformance claim, so corpus changes get announced rather than slipped in. |
+## Determinism
 
-The remaining family conventions — JSON serialization, `N.M-draft` versioning, `x-` extensions — are
-**observed, not binding**. They were decided in OpenQuestSpec's records, which bind OpenQuestSpec
-alone. Adopting one here is a decision worth recording; so is diverging.
+As OpenQuestSpec: identical input gives byte-identical output; no timestamps, paths or user names; keyed
+collections sorted by id (codepoint order) in `core`; authored arrays — loot entries, progression
+levels, an ingredient's item list — keep authored order, because in them order is data; `\n` line
+endings; files sorted by path. Verified by `golden.test.ts`, including reversing every key in the
+example.
 
----
+## Naming conventions
 
-## Open questions
+| Thing | Convention | Example |
+|---|---|---|
+| Packages | `@openitem/<name>` | `@openitem/core` |
+| Diagnostic codes | `OIS` + four digits, permanent (OQS ADR-0015) | `OIS0008` |
+| Ids (authored) | kebab-case, never `x-`; map keys | `fire-i`, `flame-wand` |
+| Vocabulary terms | kebab-case, open (ADR-0003) | `fire-damage`, `augment-slot` |
+| Spec fields | camelCase | `lootTables`, `combineStats` |
+| Generated C# members | PascalCase from id; `_` suffix on a collision | `fire-i` → `ItemIds.FireI`, `items` → `Items.Items_` |
+| Environment variables | `OPENITEM_` prefix | `OPENITEM_NO_COLOR`, `OPENITEM_DOTNET`, `OPENITEM_UPDATE_GOLDEN` |
 
-These decide the architecture, and none has an answer. Stated here so the gap is a recorded fact
-rather than something rediscovered mid-implementation. `README.md` explains why each matters.
+## Error handling
 
-- Item definition versus item instance
-- Fixed stat vocabulary versus open string keys
-- How much inventory semantics is in scope
-- Modifiers, and whether the format computes anything at all
-
-The first has the largest blast radius. If instances are in scope, the format acquires mutable state,
-save-file concerns, and a second document type — and the toolchain roughly doubles. If they are not,
-the format cannot describe a save, and something else has to.
-
----
+`core` never throws for user input; it returns diagnostics with `severity`, `layer`
+(`syntax` · `schema` · `semantic`), `code`, `message`, `pointer`, and `loc` when parsed from text.
+The ledger is `DIAGNOSTIC_CATALOGUE` in `packages/core/src/diagnostic.ts` (OIS0001–OIS0013). CLI exit
+codes: 0 valid (unchecked references do not fail an open run), 1 invalid, 2 usage, 70 internal.
 
 ## Testing strategy
 
-**Nothing to test yet.** Written now so it is not decided under deadline later.
+```bash
+pnpm run check         # corpus:meta, corpus (Ajv), purity, legal, typecheck, test — what CI runs
+pnpm test              # build, then every unit, conformance, golden and CLI test
+OPENITEM_UPDATE_GOLDEN=1 pnpm test        # regenerate golden files after a template change; review the diff
+OPENITEM_DOTNET=<dotnet 6+> pnpm test     # also compile emitted C# 9 and run the behaviour harness
+```
 
-- **The corpus is the primary test artifact**, and it is a published one. Every rule the
-  specification states gets at least one case, and every case records its expected outcome and its
-  layer.
-- **The schema/semantic boundary is tested explicitly.** Cases that pass schema validation while
-  being invalid are the ones that catch an implementation claiming more conformance than it has.
-- **Cross-document cases are likely needed here and not elsewhere** — a reference from another
-  specification resolving to an item that exists. That cannot be tested until references are
-  designed, which is another consequence of the blocker.
-- **Unit tests** for any implementation package, colocated as `packages/*/src/**/*.test.ts`.
+- **Corpus** — single-document cases with `expect`, `layer`, `rule`. Run through Ajv (`pnpm run
+  corpus`) and through `core` (`conformance.test.ts`). SEM-3 needs two documents and is covered by
+  `semantic.test.ts`.
+- **Contract tests** — every diagnostic has a pointer, a location and an honest layer, across hostile
+  input; a ten-thousand-deep loot-table chain and a twenty-thousand-item document validate without
+  exhausting the stack.
+- **Golden files** — `examples/generated/unity/arcanus-legends/` and
+  `packages/generators/golden/unity/corpus/<case>/`.
+- **Compile tests (opt-in, not in CI)** — the Arcanus output compiles at C# 9 with warnings as errors
+  and runs `test/dotnet/Harness.cs` (progression, recipe checks, crafted stats, loot independence,
+  seeded determinism); every valid corpus case compiles side by side; ids named after every generated
+  type compile. Seven deliberate mutations of the emitted rules were each caught when the harness was
+  written. **Compiling inside Unity is a manual step, recorded in `MILESTONES.md`.**
 
----
+## Emitted code
+
+See [`packages/generators/README.md`](packages/generators/README.md) for the Unity target's files,
+naming, and the rule semantics the specification leaves to implementations (draw order of loot
+rolls, recipe check order). Emitted code uses no `UnityEngine` API, allocates nothing in the
+per-evaluation path except where documented, never reads a clock, and takes all randomness from the
+caller. There is no emitted save format (ADR-0002).
+
+## Decision records
+
+| ADR | Status | Decision |
+|---|---|---|
+| [0001](docs/adr/0001-adopt-openquestspec-conventions.md) | **Accepted** | Adopt OpenQuestSpec's format and toolchain conventions, one by one; no `params` bag |
+| [0002](docs/adr/0002-definitions-not-instances.md) | **Accepted** | Definitions only, never instances |
+| [0003](docs/adr/0003-open-stat-vocabulary.md) | **Accepted** | Open vocabularies with recommended values |
+| [0004](docs/adr/0004-inventory-semantics.md) | **Accepted** | Stacking, prices, currencies are data; weight, slots, durability are not |
+| [0005](docs/adr/0005-no-modifiers.md) | **Accepted** | Flat additive stats; no modifiers |
+| [0006](docs/adr/0006-recipes-and-loot-tables-in-scope.md) | **Accepted** | Recipes and loot tables are kinds here; independent rolls |
+| [0007](docs/adr/0007-progression-is-data.md) | **Accepted** | Progression is data; earning XP is the game's |
+| [0008](docs/adr/0008-adopt-family-references.md) | **Accepted** | Adopt OpenGameSpec ADR-0004 |
+
+All eight were accepted on 2026-12-03 without a line-by-line review, on the owner's instruction to
+approve and ask for changes later. A change is a superseding record.
 
 ## Not applicable
 
-Recorded so their absence is a decision rather than an oversight.
-
-- **Database, HTTP server, authentication** — this is a format and a toolchain. None applies.
-- **Runtime error handling** — the toolchain returns diagnostics rather than throwing, following
-  OpenQuestSpec's pure-core pattern. Applicable once code exists.
+Database, HTTP server, authentication: none — this is a format and a toolchain. Network access: none
+in any package.

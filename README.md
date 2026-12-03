@@ -1,92 +1,75 @@
 # OpenItemSpec
 
-A specification for describing game items — their identity, their stats, and their inventory
-semantics — and, in time, a code generator that turns an item document into engine-specific source.
+A specification for describing game item content — currencies, item definitions, recipes and loot
+tables — and a toolchain that validates it and generates engine code from it.
 
 Part of [OpenGameSpec](https://opengamespec.com). The model is OpenAPI: a versioned format with a
 **normative JSON Schema**, so anyone can validate an item document in any language without installing
 this project's tooling.
 
-> ## ⚠ Nothing here yet
+> ## ⚠ 0.1-draft
 >
-> **There is no schema, no prose, and no version.** This repository is scaffolding: licence,
-> contribution rules, and the shape the work will take. It exists so the work has somewhere to
-> start, not because it has started.
->
-> Do not build against this. There is nothing to build against.
+> **No compatibility is promised between draft versions.** Fields may be renamed or removed without a
+> migration path. The format was written against one game (Arcanus Legends); a second game will find
+> things it got wrong, and the draft phase exists so they can be fixed.
 
-## What exists today
+## What it describes
 
+```json
+{
+  "openitem": "0.1-draft",
+  "info": { "title": "Arcanus Legends — items" },
+  "currencies": { "magic-crystal": { "name": "Magic Crystal" } },
+  "items": {
+    "fire-i": { "name": "Fire I", "category": "material", "tier": 1, "element": "fire",
+                "stack": 99, "material": { "slot": "core" }, "stats": { "fire-damage": 5 } }
+  },
+  "recipes": { "...": "output, ingredient slots (item lists or filters), costs, station" },
+  "lootTables": { "imp": { "entries": [ { "item": "fire-i", "chance": 0.35 } ] } }
+}
 ```
-packages/schema/     where the normative schema and SPECIFICATION.md will live
-  corpus/            where the conformance corpus will live — empty
-docs/adr/            why the architecture is the way it is — empty
-MILESTONES.md        the first milestone: decide what an item document is
-idea-backlog.md      open questions, one line each
+
+- **Definitions only** — never a copy of an item, an inventory or a save (ADR-0002).
+- **Open vocabularies** for stats, categories, elements and tags, with recommended values (ADR-0003).
+- **Stacking, prices and currencies** are data; weight, equip slots and durability are not (ADR-0004).
+- **Flat, additive stats** — no modifiers (ADR-0005).
+- **Recipes and loot tables** with independent loot rolls (ADR-0006).
+- **Progression**: per-level XP, stat grants, unlocks, and mastery at the last level (ADR-0007).
+- **References** to other specifications follow OpenGameSpec ADR-0004 (ADR-0008).
+
+The rules are in [`packages/schema/SPECIFICATION.md`](packages/schema/SPECIFICATION.md); the schema
+is [`openitem-0.1-draft.schema.json`](packages/schema/openitem-0.1-draft.schema.json). A complete
+example is [`examples/arcanus-legends.json`](examples/arcanus-legends.json).
+
+## Toolchain
+
+```sh
+openitem validate items.json loot.json            # one catalogue: ids unique, references resolve across both
+openitem validate items.json --closed             # foreign references (quests, NPC services) fail instead of being counted
+openitem generate unity items.json --out Generated --namespace MyGame.Items
 ```
 
-Everything above is a directory with a name and no contents. That is deliberate — see below.
+| Package | Version | What it is |
+|---|---|---|
+| `@openitem/schema` | 0.1.0-draft.0 | Normative schema, exports declaration, prose, 39-case conformance corpus. Zero dependencies |
+| `@openitem/core` | 0.1.0-draft.0 | Parse → schema → five semantic rules across a catalogue → normalized view model. Pure |
+| `@openitem/generators` | 0.1.0-draft.0 | Unity target: self-contained C# 9 — data plus progression, recipe and loot rules. See its [README](packages/generators/README.md) |
+| `@openitem/cli` | 0.1.0-draft.0 | `openitem validate` / `openitem generate unity` |
 
-## Why this is empty, and why it matters more here
-
-Items are the family's shared vocabulary. A quest reward is an item. A loot table drops items. A shop
-sells them, a recipe consumes them, a dialogue check requires one.
-
-That makes OpenItemSpec **the format everything else points at**, and the one whose mistakes
-propagate furthest: a bad decision here is inherited by every specification that references it rather
-than staying local. It is also the strongest argument for not rushing. A widely-referenced format
-designed early, from one game's assumptions, is the most expensive thing this family could ship.
-
-There is a hard dependency, too. Until the family decides **how one specification references
-another's entities**, designing the thing being referenced means the reference design gets derived
-from whatever this repository happened to do first. That is the wrong order, and it is tracked as an
-initiative in
-[OpenGameSpec](https://github.com/msmith-game-dev/OpenGameSpec/blob/main/docs/initiative-backlog.md).
-
-## What has to be decided first
-
-- **Item definition versus item instance.** "Iron Sword" the type and "the iron sword in slot 3 with
-  47 durability" are different things. Formats that conflate them cannot describe a save file, and
-  whether instances are in scope at all is the first fork in the road.
-- **Whether stats are a fixed vocabulary or open strings.** Damage and weight generalise; *stagger
-  resistance* does not. OpenQuestSpec chose open strings for objective types and deferred the
-  vocabulary — the same tension, and the same choice is available.
-- **How much inventory semantics belong in an item format** — stacking, weight, slots, equip rules.
-  These are game-design decisions wearing data's clothing, and every one included narrows how many
-  games can use the format.
-- **Modifiers and derived values.** The moment an item can carry "+10% fire damage", the format needs
-  an opinion on evaluation and stacking, which is a rules engine rather than a data format.
+Not yet published to npm.
 
 ## Family conventions
 
-Conventions observed by [OpenQuestSpec](https://github.com/msmith-game-dev/OpenQuestSpec), the one
-specification in the family that exists. They are **not yet binding** — no record ratifies them
-family-wide — and this repository is expected to either adopt them or say in an ADR why it does not.
-
-| Convention | Rule |
-|---|---|
-| Serialization | JSON, with a normative JSON Schema. The schema is the authority; prose describes it. |
-| Versioning | `N.M-draft` until 1.0, no compatibility promised between drafts. |
-| Conformance | A corpus in this repository, self-certified — no registry, no approval. |
-| Extensions | `x-` prefixed fields, carried through as opaque data, never interpreted. |
-| Licence | Apache 2.0, for the express patent grant. |
-| Provenance | DCO sign-off on every commit. |
+OpenItemSpec adopts OpenQuestSpec's conventions one by one in [ADR-0001](docs/adr/0001-adopt-openquestspec-conventions.md):
+JSON with a normative schema, `N.M-draft` versioning, a self-certified corpus, `x-` extensions,
+Apache 2.0, DCO sign-off — and the toolchain shape (pure core, logic-less templates, self-contained
+Unity output). It diverges in one place: no unconstrained `params` object.
 
 ## Contributing
 
 Contributions require a [DCO](https://developercertificate.org/) sign-off — commit with `git commit -s`.
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-The most useful contribution right now is not code. It is an argument about one of the four open
-questions above, written as an ADR.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Development: `pnpm install`, then `pnpm run check`.
 
 ## Licence
 
-[Apache License 2.0](LICENSE).
-
-The short version: you may implement this specification, build tooling for it, and ship products
-using it, without asking. Apache 2.0 was chosen over MIT for its **express patent grant**, which is
-the question a studio's legal review asks before committing a content pipeline to someone else's
-format.
-
-Copyright 2026 Arctic Flame Games Ltd — see [NOTICE](NOTICE).
+Apache 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

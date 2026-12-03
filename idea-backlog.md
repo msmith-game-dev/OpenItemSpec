@@ -9,7 +9,6 @@
 
 ### Identity and structure
 
-- Items keyed by id, following OpenQuestSpec's choice over arrays
 - Item definition versus item instance as separate document types
 - Item categories or tags as open strings rather than a fixed enum
 - Variants: the same item at different tiers, without duplicating the definition
@@ -18,7 +17,6 @@
 
 ### Stats and modifiers
 
-- Fixed stat vocabulary versus open string keys
 - Units: does weight mean kilograms, or whatever the game says
 - Modifiers as data versus a rules engine, and where that line sits
 - Stacking rules for two modifiers touching the same stat
@@ -35,7 +33,6 @@
 
 - Base value versus contextual price, and whether the format touches prices at all
 - Rarity as a first-class field, given it drives presentation in most games
-- Whether loot tables live here or in a separate specification
 
 ### Localization and presentation
 
@@ -45,7 +42,6 @@
 ### Tooling
 
 - Inventory browser rendering a document — the Swagger UI analogue
-- Cross-document validation: a quest reward naming an item that exists
 - Importer from a Unity ScriptableObject item database
 - Browser playground for editing and validating with nothing installed
 
@@ -53,7 +49,10 @@
 
 <!-- Move here when an idea becomes a milestone. Record the date. -->
 
-_None yet._
+- 2026-12-03 — Items keyed by id, following OpenQuestSpec's choice over arrays → ADR-0001, 0.1-draft
+- 2026-12-03 — Fixed stat vocabulary versus open string keys → ADR-0003 (open, with recommendations)
+- 2026-12-03 — Whether loot tables live here or in a separate specification → ADR-0006 (here)
+- 2026-12-03 — Cross-document validation: a quest reward naming an item that exists → ADR-0008, catalogue validation in core (item references; quest-side checking is OpenQuestSpec's adoption)
 
 ## Dropped
 
