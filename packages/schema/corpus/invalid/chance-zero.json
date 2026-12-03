@@ -1,0 +1,22 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "items": {
+    "stick": {
+      "name": "Stick",
+      "category": "material"
+    }
+  },
+  "lootTables": {
+    "t": {
+      "entries": [
+        {
+          "item": "stick",
+          "chance": 0
+        }
+      ]
+    }
+  }
+}

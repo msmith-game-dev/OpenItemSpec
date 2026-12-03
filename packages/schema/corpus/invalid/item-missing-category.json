@@ -1,0 +1,11 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "items": {
+    "stick": {
+      "name": "Stick"
+    }
+  }
+}

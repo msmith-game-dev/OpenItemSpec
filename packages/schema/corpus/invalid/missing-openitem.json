@@ -1,0 +1,11 @@
+{
+  "info": {
+    "title": "x"
+  },
+  "items": {
+    "stick": {
+      "name": "Stick",
+      "category": "material"
+    }
+  }
+}

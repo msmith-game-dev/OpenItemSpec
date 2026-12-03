@@ -1,0 +1,20 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "currencies": {
+    "gold": {
+      "name": "Gold"
+    }
+  },
+  "items": {
+    "stick": {
+      "name": "Stick",
+      "category": "material",
+      "price": {
+        "currency": "gold"
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "items": {
+    "wood": {
+      "name": "Wood",
+      "category": "material",
+      "material": {
+        "slot": "base"
+      },
+      "tier": 1,
+      "stats": {
+        "magic-damage": 2
+      }
+    },
+    "wand": {
+      "name": "Wand",
+      "category": "equipment",
+      "tier": 1,
+      "stats": {
+        "magic-damage": 5
+      },
+      "progression": {
+        "levels": [
+          {
+            "xp": 80,
+            "stats": {
+              "magic-damage": 1
+            }
+          },
+          {
+            "xp": 160,
+            "unlocks": [
+              "augment-slot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "recipes": {
+    "opaque": {
+      "output": {
+        "item": "wand"
+      },
+      "ingredients": {
+        "body": {
+          "items": [
+            "wood"
+          ]
+        }
+      },
+      "station": "village.workbench #2"
+    },
+    "vendor": {
+      "output": {
+        "item": "wand"
+      },
+      "ingredients": {
+        "body": {
+          "items": [
+            "wood"
+          ]
+        }
+      },
+      "station": "x-arcanus-station:Forge_Anvil"
+    },
+    "foreign": {
+      "output": {
+        "item": "wand"
+      },
+      "ingredients": {
+        "body": {
+          "items": [
+            "wood"
+          ]
+        }
+      },
+      "station": "npc-service:ysolde/temper"
+    },
+    "own-kind": {
+      "output": {
+        "item": "wand"
+      },
+      "ingredients": {
+        "body": {
+          "items": [
+            "wood"
+          ]
+        }
+      },
+      "station": "item:wand"
+    }
+  }
+}

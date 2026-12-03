@@ -1,0 +1,27 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "currencies": {
+    "gold": {
+      "name": "Gold"
+    }
+  },
+  "items": {
+    "stick": {
+      "name": "Stick",
+      "category": "material"
+    }
+  },
+  "lootTables": {
+    "t": {
+      "entries": [
+        {
+          "item": "stick",
+          "currency": "gold"
+        }
+      ]
+    }
+  }
+}

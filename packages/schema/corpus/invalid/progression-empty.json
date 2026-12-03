@@ -1,0 +1,15 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "items": {
+    "wand": {
+      "name": "Wand",
+      "category": "equipment",
+      "progression": {
+        "levels": []
+      }
+    }
+  }
+}

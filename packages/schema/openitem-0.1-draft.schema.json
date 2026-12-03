@@ -1,0 +1,393 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/msmith-game-dev/OpenItemSpec/main/packages/schema/openitem-0.1-draft.schema.json",
+  "title": "OpenItemSpec Document (0.1-draft)",
+  "description": "The normative schema for an OpenItemSpec item document: currencies, item definitions, recipes and loot tables. Structural validity is defined entirely by this schema; five semantic rules (SEM-1 to SEM-5) sit outside it and are described in SPECIFICATION.md. DRAFT: no compatibility is promised between draft versions.",
+  "type": "object",
+  "required": ["openitem", "info"],
+  "anyOf": [
+    { "required": ["items"], "properties": { "items": true } },
+    { "required": ["currencies"], "properties": { "currencies": true } },
+    { "required": ["recipes"], "properties": { "recipes": true } },
+    { "required": ["lootTables"], "properties": { "lootTables": true } }
+  ],
+  "properties": {
+    "openitem": {
+      "description": "The specification version this document targets. A validator that does not know this version must reject the document rather than guess.",
+      "const": "0.1-draft"
+    },
+    "info": { "$ref": "#/$defs/info" },
+    "currencies": {
+      "description": "Currencies, keyed by id (kind 'currency'). Something counted rather than carried (ADR-0004).",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/currency" }
+    },
+    "items": {
+      "description": "Item definitions, keyed by id (kind 'item'). Definitions only: nothing here describes a particular copy of an item (ADR-0002).",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/item" }
+    },
+    "recipes": {
+      "description": "Recipes, keyed by id (kind 'recipe').",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/recipe" }
+    },
+    "lootTables": {
+      "description": "Loot tables, keyed by id (kind 'loot-table'). Every entry rolls independently (ADR-0006).",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/lootTable" }
+    }
+  },
+  "patternProperties": {
+    "^x-": {
+      "description": "Vendor extension. Contents are unconstrained and are never interpreted by the toolchain."
+    }
+  },
+  "additionalProperties": false,
+
+  "$defs": {
+    "id": {
+      "$comment": "Expressed as pattern + not/pattern rather than a negative lookahead, so that validators built on RE2 (which has no lookahead) can compile it.",
+      "description": "An authored identifier: kebab-case, and not beginning with 'x-', which is reserved for extensions.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "not": { "pattern": "^x-" }
+    },
+
+    "term": {
+      "description": "A word from an open vocabulary: a category, element, tag, material slot, stat name or unlock (ADR-0003). Kebab-case; any value is valid, and SPECIFICATION.md recommends common ones.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+
+    "itemRef": {
+      "description": "A typed reference to an item: its bare id, or the id qualified with the matching kind ('item:fire-i'), which is accepted as redundant (OpenGameSpec ADR-0004). Resolving it is SEM-1.",
+      "type": "string",
+      "pattern": "^(item:)?[a-z0-9]+(-[a-z0-9]+)*$",
+      "not": { "pattern": "^(item:)?x-" }
+    },
+
+    "currencyRef": {
+      "description": "A typed reference to a currency: bare id, or qualified with 'currency:'. Resolving it is SEM-1.",
+      "type": "string",
+      "pattern": "^(currency:)?[a-z0-9]+(-[a-z0-9]+)*$",
+      "not": { "pattern": "^(currency:)?x-" }
+    },
+
+    "lootTableRef": {
+      "description": "A typed reference to a loot table: bare id, or qualified with 'loot-table:'. Resolving it is SEM-1.",
+      "type": "string",
+      "pattern": "^(loot-table:)?[a-z0-9]+(-[a-z0-9]+)*$",
+      "not": { "pattern": "^(loot-table:)?x-" }
+    },
+
+    "openRef": {
+      "$comment": "OpenGameSpec ADR-0004 grammar: [kind ':'] id-path. An unqualified string (no colon) is opaque host data. A vendor kind (x-<vendor>-<kind>:) is followed by an opaque id. A family kind is followed by an id-path of kebab-case ids separated by '/'.",
+      "description": "An open-slot reference (OpenGameSpec ADR-0004).",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^([^:]+|x-[a-z0-9]+(-[a-z0-9]+)*:.+|[a-z0-9]+(-[a-z0-9]+)*:[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*)$"
+    },
+
+    "count": {
+      "description": "A positive whole number that fits a 32-bit signed integer, so every generated target can hold it.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+
+    "amount": {
+      "description": "A non-negative whole number of a currency. Currencies are counted (ADR-0004).",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+
+    "stats": {
+      "description": "Flat stat contributions, combined by addition (ADR-0005). Stat names are an open vocabulary (ADR-0003); the unit of each is the game's.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/term" },
+      "additionalProperties": { "type": "number" }
+    },
+
+    "terms": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/term" },
+      "uniqueItems": true
+    },
+
+    "info": {
+      "description": "Document metadata. Permits no 'x-' extensions.",
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": {
+          "description": "Human-readable name for this document.",
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "description": "The version of this content. Unrelated to 'openitem', which is the specification version.",
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "description": "Authored intent for the document as a whole. JSON has no comments, so description fields are the only sanctioned place for it.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "currency": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "description": "Player-facing name.", "type": "string", "minLength": 1 },
+        "description": { "description": "Authored intent.", "type": "string" }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "item": {
+      "type": "object",
+      "required": ["name", "category"],
+      "properties": {
+        "name": { "description": "Player-facing name.", "type": "string", "minLength": 1 },
+        "description": { "description": "Authored intent, or flavour text if the game shows it.", "type": "string" },
+        "category": {
+          "$ref": "#/$defs/term",
+          "description": "What kind of thing the item is. Open vocabulary; recommended: material, equipment, consumable, valuable, key."
+        },
+        "tags": {
+          "$ref": "#/$defs/terms",
+          "description": "Free classification, matched by recipe filters."
+        },
+        "tier": {
+          "description": "Power band or content tier. Matched by recipe filters.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "element": {
+          "$ref": "#/$defs/term",
+          "description": "Elemental affinity. Open vocabulary."
+        },
+        "stack": {
+          "$ref": "#/$defs/count",
+          "description": "The maximum stack size. Absent means 1: the item does not stack (ADR-0004)."
+        },
+        "price": { "$ref": "#/$defs/price" },
+        "stats": {
+          "$ref": "#/$defs/stats",
+          "description": "The item's own stats. For a material, these are what it contributes to a recipe with combineStats."
+        },
+        "material": { "$ref": "#/$defs/material" },
+        "progression": { "$ref": "#/$defs/progression" }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "price": {
+      "description": "Base prices in one currency (ADR-0004). 'buy' is what a merchant charges the player; 'sell' is what a merchant pays the player. At least one is present. Absent price means the item is not traded.",
+      "type": "object",
+      "required": ["currency"],
+      "anyOf": [{ "required": ["buy"], "properties": { "buy": true } }, { "required": ["sell"], "properties": { "sell": true } }],
+      "properties": {
+        "currency": { "$ref": "#/$defs/currencyRef" },
+        "buy": { "$ref": "#/$defs/amount" },
+        "sell": { "$ref": "#/$defs/amount" }
+      },
+      "additionalProperties": false
+    },
+
+    "material": {
+      "description": "Marks the item as a crafting material and names the slot it fills.",
+      "type": "object",
+      "required": ["slot"],
+      "properties": {
+        "slot": {
+          "$ref": "#/$defs/term",
+          "description": "Open vocabulary; recommended: base, core, augment, wand."
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "progression": {
+      "description": "Levels above 1 (ADR-0007). levels[i] describes level i + 2. The maximum level is levels.length + 1, and an item at its maximum level is mastered.",
+      "type": "object",
+      "required": ["levels"],
+      "properties": {
+        "levels": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/level" }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "level": {
+      "type": "object",
+      "required": ["xp"],
+      "properties": {
+        "xp": {
+          "$ref": "#/$defs/count",
+          "description": "Experience needed to go from the previous level to this one. Per level, not cumulative."
+        },
+        "stats": {
+          "$ref": "#/$defs/stats",
+          "description": "Added to the item's stats on reaching this level."
+        },
+        "unlocks": {
+          "$ref": "#/$defs/terms",
+          "description": "Features the game enables at this level, e.g. augment-slot. Open vocabulary."
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "recipe": {
+      "type": "object",
+      "required": ["output", "ingredients"],
+      "properties": {
+        "name": { "description": "Player-facing name, if it differs from the output's.", "type": "string", "minLength": 1 },
+        "description": { "description": "Authored intent.", "type": "string" },
+        "output": {
+          "type": "object",
+          "required": ["item"],
+          "properties": {
+            "item": { "$ref": "#/$defs/itemRef" },
+            "quantity": { "$ref": "#/$defs/count", "description": "Default 1." }
+          },
+          "additionalProperties": false
+        },
+        "ingredients": {
+          "description": "Ingredients keyed by slot id. A slot id is local to its recipe and is not a referenceable kind.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": { "$ref": "#/$defs/ingredient" }
+        },
+        "costs": {
+          "description": "Currency spent, keyed by currency id. Keys are bare ids.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/id" },
+          "additionalProperties": { "$ref": "#/$defs/count" }
+        },
+        "station": {
+          "$ref": "#/$defs/openRef",
+          "description": "Where the recipe is crafted. An open slot: the station belongs to the game or another specification, e.g. 'x-arcanus-station:forge'."
+        },
+        "combineStats": {
+          "description": "When true, the crafted item's stats are the output item's stats plus each consumed ingredient item's stats times the quantity consumed (ADR-0005). Default false.",
+          "type": "boolean"
+        }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "ingredient": {
+      "description": "Accepts exactly one of: a list of items, or a filter on item properties.",
+      "type": "object",
+      "oneOf": [{ "required": ["items"], "properties": { "items": true } }, { "required": ["filter"], "properties": { "filter": true } }],
+      "properties": {
+        "description": { "description": "Authored intent.", "type": "string" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/itemRef" }
+        },
+        "filter": { "$ref": "#/$defs/filter" },
+        "quantity": { "$ref": "#/$defs/count", "description": "How many are consumed. Default 1." },
+        "optional": { "description": "When true, the recipe can be crafted without this slot. Default false.", "type": "boolean" },
+        "mastered": {
+          "description": "When true, the item offered must be at its maximum level (ADR-0007). Only items with progression can satisfy it. Default false.",
+          "type": "boolean"
+        }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "filter": {
+      "description": "Every property present must hold for an item to be accepted.",
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "category": { "$ref": "#/$defs/term" },
+        "slot": { "$ref": "#/$defs/term", "description": "The item's material slot." },
+        "element": { "$ref": "#/$defs/term" },
+        "minTier": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+        "maxTier": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+        "tags": { "$ref": "#/$defs/terms", "description": "The item must carry every tag listed." }
+      },
+      "additionalProperties": false
+    },
+
+    "lootTable": {
+      "type": "object",
+      "required": ["entries"],
+      "properties": {
+        "name": { "description": "Human-readable label.", "type": "string", "minLength": 1 },
+        "description": { "description": "Authored intent.", "type": "string" },
+        "entries": {
+          "description": "Rolled in order, each independently (ADR-0006). An array: entries carry no identity anything references.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/lootEntry" }
+        }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    },
+
+    "lootEntry": {
+      "description": "Drops exactly one of: an item, a currency, or a nested table (rolled 'quantity' times).",
+      "type": "object",
+      "oneOf": [{ "required": ["item"], "properties": { "item": true } }, { "required": ["currency"], "properties": { "currency": true } }, { "required": ["table"], "properties": { "table": true } }],
+      "properties": {
+        "description": { "description": "Authored intent.", "type": "string" },
+        "item": { "$ref": "#/$defs/itemRef" },
+        "currency": { "$ref": "#/$defs/currencyRef" },
+        "table": { "$ref": "#/$defs/lootTableRef" },
+        "chance": {
+          "description": "Probability that this entry drops, in (0, 1]. Default 1. Rolled independently of every other entry.",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "quantity": {
+          "description": "How many drop: a fixed count, or a range rolled uniformly, both ends inclusive. Default 1.",
+          "oneOf": [
+            { "$ref": "#/$defs/count" },
+            {
+              "type": "object",
+              "required": ["min", "max"],
+              "properties": {
+                "min": { "$ref": "#/$defs/count" },
+                "max": { "$ref": "#/$defs/count" }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "patternProperties": { "^x-": { "description": "Vendor extension. Never interpreted." } },
+      "additionalProperties": false
+    }
+  }
+}

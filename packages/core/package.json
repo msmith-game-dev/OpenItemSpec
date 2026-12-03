@@ -1,0 +1,42 @@
+{
+  "name": "@openitem/core",
+  "version": "0.1.0-draft.0",
+  "description": "Parses, validates and normalizes OpenItemSpec item documents, alone or as a catalogue. Pure: no filesystem, no process, no network.",
+  "license": "Apache-2.0",
+  "author": "Arctic Flame Games Ltd",
+  "type": "module",
+  "keywords": [
+    "openitem",
+    "items",
+    "gamedev"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msmith-game-dev/OpenItemSpec.git",
+    "directory": "packages/core"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@openitem/schema": "workspace:*",
+    "ajv": "^8.17.1",
+    "json-source-map": "^0.6.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

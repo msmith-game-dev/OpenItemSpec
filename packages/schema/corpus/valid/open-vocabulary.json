@@ -1,0 +1,43 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "items": {
+    "sigil": {
+      "name": "Sigil",
+      "category": "arcane-trinket",
+      "element": "void",
+      "tags": [
+        "cursed",
+        "x-studio-tag"
+      ],
+      "material": {
+        "slot": "socket"
+      },
+      "stats": {
+        "soul-resonance": 1.5,
+        "armor": -2
+      }
+    }
+  },
+  "recipes": {
+    "socketed": {
+      "output": {
+        "item": "sigil"
+      },
+      "ingredients": {
+        "gem": {
+          "filter": {
+            "category": "arcane-trinket",
+            "slot": "socket",
+            "element": "void",
+            "tags": [
+              "cursed"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

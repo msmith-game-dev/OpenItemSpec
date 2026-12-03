@@ -1,0 +1,12 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "items": {
+    "Fire_Core": {
+      "name": "Fire Core",
+      "category": "material"
+    }
+  }
+}

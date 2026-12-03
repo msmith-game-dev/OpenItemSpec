@@ -1,0 +1,59 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "x-root": {
+    "any": "json"
+  },
+  "currencies": {
+    "gold": {
+      "name": "Gold",
+      "x-icon": "coin"
+    }
+  },
+  "items": {
+    "wood": {
+      "name": "Wood",
+      "category": "material",
+      "material": {
+        "slot": "base"
+      },
+      "tier": 1,
+      "stats": {
+        "magic-damage": 2
+      },
+      "x-icon": "wood.png"
+    }
+  },
+  "recipes": {
+    "plank": {
+      "output": {
+        "item": "wood"
+      },
+      "ingredients": {
+        "log": {
+          "items": [
+            "wood"
+          ],
+          "x-ui-hint": [
+            1,
+            2
+          ]
+        }
+      },
+      "x-sound": "saw"
+    }
+  },
+  "lootTables": {
+    "tree": {
+      "entries": [
+        {
+          "item": "wood",
+          "x-weight": 3
+        }
+      ],
+      "x-respawn": 30
+    }
+  }
+}

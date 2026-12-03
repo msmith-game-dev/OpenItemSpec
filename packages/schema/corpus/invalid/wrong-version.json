@@ -1,0 +1,12 @@
+{
+  "openitem": "0.2-draft",
+  "info": {
+    "title": "x"
+  },
+  "items": {
+    "stick": {
+      "name": "Stick",
+      "category": "material"
+    }
+  }
+}

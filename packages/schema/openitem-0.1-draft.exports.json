@@ -1,0 +1,12 @@
+{
+  "$comment": "OpenGameSpec ADR-0004 exports declaration: where each kind this specification defines lives in a document, so a tool can index an item document without understanding it. Zero dependencies, like the schema. Each map is an RFC 6901 JSON Pointer to an id-keyed object whose keys are the entity ids.",
+  "spec": "openitem",
+  "version": "0.1-draft",
+  "versionField": "openitem",
+  "kinds": {
+    "currency": { "maps": ["/currencies"] },
+    "item": { "maps": ["/items"] },
+    "recipe": { "maps": ["/recipes"] },
+    "loot-table": { "maps": ["/lootTables"] }
+  }
+}

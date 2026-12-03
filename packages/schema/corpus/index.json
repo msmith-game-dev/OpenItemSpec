@@ -1,11 +1,246 @@
 {
   "corpus": "openitem-conformance",
-  "specVersion": null,
-  "schema": null,
-  "description": "Conformance corpus for OpenItemSpec. Empty — no schema exists yet. When it does, this is part of the specification rather than an internal test fixture: any implementation may run it and report conformance, and adding a case can invalidate an existing claim. All paths stay relative to this file so the corpus is self-contained.",
+  "specVersion": "0.1-draft",
+  "schema": "../openitem-0.1-draft.schema.json",
+  "description": "Conformance corpus for OpenItemSpec 0.1-draft. Part of the specification, not an internal test fixture: any implementation may run it and report conformance. Every case is a single document, which is a catalogue of one (ADR-0008); SEM-3 (an id defined twice across a catalogue) needs two documents and is covered by implementation tests, not by this corpus. All paths are relative to this file.",
   "layers": {
     "schema": "Detectable by a stock JSON Schema 2020-12 validator against the normative schema alone. An implementation that only validates against the schema must reject every case at this layer.",
     "semantic": "NOT expressible in JSON Schema. Cases at this layer PASS schema validation and are still invalid. An implementation must run its own pass to reject them. Reporting these as valid is conformant to the schema but not to the specification."
   },
-  "cases": []
+  "cases": [
+    {
+      "file": "valid/minimal.json",
+      "expect": "valid",
+      "note": "The smallest document the specification permits: version, a title, one item with a name and a category."
+    },
+    {
+      "file": "valid/loot-table-only.json",
+      "expect": "valid",
+      "note": "A document need not define items: any one of the four collections suffices. Here a currency and a loot table that drops it."
+    },
+    {
+      "file": "valid/descriptions-everywhere.json",
+      "expect": "valid",
+      "note": "Authored intent recorded at every level that permits it. JSON has no comments, so description fields are the only sanctioned place for it."
+    },
+    {
+      "file": "valid/extensions-all-locations.json",
+      "expect": "valid",
+      "note": "An x- extension at each permitted location: document root, currency, item, recipe, ingredient, loot table, loot entry. Values may be any JSON and are never interpreted."
+    },
+    {
+      "file": "valid/unknown-field-prefixed.json",
+      "expect": "valid",
+      "note": "Pairs with invalid/unknown-field.json. Identical except the offending field carries the x- prefix, the sanctioned escape from strict rejection."
+    },
+    {
+      "file": "valid/open-vocabulary.json",
+      "expect": "valid",
+      "note": "Categories, elements, tags, material slots and stat names the specification does not recommend. Vocabularies are open (ADR-0003); a stat may be negative or fractional."
+    },
+    {
+      "file": "valid/qualified-typed-references.json",
+      "expect": "valid",
+      "note": "A typed slot accepts the bare id or the id qualified with its own kind, which is redundant and accepted (OpenGameSpec ADR-0004)."
+    },
+    {
+      "file": "valid/station-references.json",
+      "expect": "valid",
+      "note": "The station is an open slot. An unqualified string is opaque; a vendor kind's id is opaque; a family kind this specification does not define is unchecked, never an error in an open run; a kind it does define (item) is resolved and exists here."
+    },
+    {
+      "file": "valid/progression-and-mastery.json",
+      "expect": "valid",
+      "note": "Progression (per-level XP steps, stat grants, unlocks) and a recipe requiring a mastered item, which only an item with progression can satisfy."
+    },
+    {
+      "file": "valid/nested-loot-tables.json",
+      "expect": "valid",
+      "note": "Nested tables, including one table reached by two paths (a diamond, not a cycle), and a degenerate range whose min equals its max."
+    },
+    {
+      "file": "invalid/missing-openitem.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "No version declaration. A validator cannot know which rules apply and must not guess."
+    },
+    {
+      "file": "invalid/wrong-version.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Declares a version this schema does not implement."
+    },
+    {
+      "file": "invalid/no-collections.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Info and nothing else. A document must define at least one of currencies, items, recipes or lootTables."
+    },
+    {
+      "file": "invalid/unknown-field.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "An unrecognised field without the x- prefix — here weight, which ADR-0004 leaves to the game. Silently ignoring it would turn a typo into data loss."
+    },
+    {
+      "file": "invalid/extension-in-info.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "info permits no x- extensions."
+    },
+    {
+      "file": "invalid/id-not-kebab.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Ids are kebab-case."
+    },
+    {
+      "file": "invalid/id-reserved-x-prefix.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "An id may not begin with x-, which is reserved for extensions."
+    },
+    {
+      "file": "invalid/item-missing-category.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Every item has a category."
+    },
+    {
+      "file": "invalid/stack-zero.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A stack size is at least 1; absence, not zero, means the item does not stack."
+    },
+    {
+      "file": "invalid/stat-not-number.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Stat values are numbers."
+    },
+    {
+      "file": "invalid/price-without-amount.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A price names at least one of buy or sell."
+    },
+    {
+      "file": "invalid/price-fractional.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Currency amounts are whole numbers: currencies are counted (ADR-0004)."
+    },
+    {
+      "file": "invalid/chance-zero.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A chance is in (0, 1]. An entry that can never drop is a mistake, not data."
+    },
+    {
+      "file": "invalid/chance-above-one.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A chance is a probability, not a percentage."
+    },
+    {
+      "file": "invalid/loot-entry-two-drops.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A loot entry drops exactly one of an item, a currency or a table."
+    },
+    {
+      "file": "invalid/ingredient-items-and-filter.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "An ingredient accepts exactly one of an item list or a filter."
+    },
+    {
+      "file": "invalid/wrong-kind-qualifier.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A typed item slot accepts only the item kind as a qualifier. currency:gold names the wrong kind of entity."
+    },
+    {
+      "file": "invalid/station-host-colon.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "A host string containing a colon reads as a qualified reference with an invalid kind. Host ids with colons must be written as vendor kinds (OpenGameSpec ADR-0004)."
+    },
+    {
+      "file": "invalid/progression-empty.json",
+      "expect": "invalid",
+      "layer": "schema",
+      "note": "Progression has at least one level above 1; an item that never levels has no progression."
+    },
+    {
+      "file": "invalid/dangling-item.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-1",
+      "note": "An ingredient names an item the catalogue does not define. Pattern-valid, so a schema cannot catch it."
+    },
+    {
+      "file": "invalid/dangling-currency.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-1",
+      "note": "A cost is keyed by a currency the catalogue does not define."
+    },
+    {
+      "file": "invalid/dangling-table.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-1",
+      "note": "A loot entry nests a table the catalogue does not define."
+    },
+    {
+      "file": "invalid/dangling-station-own-kind.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-1",
+      "note": "An open-slot reference qualified with a kind this specification defines is resolved, and this one dangles. Compare valid/station-references.json, where a foreign kind is merely unchecked."
+    },
+    {
+      "file": "invalid/loot-cycle.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-2",
+      "note": "Loot tables nest in a cycle: rolling any of them never terminates."
+    },
+    {
+      "file": "invalid/loot-self.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-2",
+      "note": "A table that nests itself is a cycle, however small its chance."
+    },
+    {
+      "file": "invalid/quantity-range-inverted.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-4",
+      "note": "A quantity range whose min exceeds its max. JSON Schema cannot compare two values in one instance."
+    },
+    {
+      "file": "invalid/tier-range-inverted.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-4",
+      "note": "A filter whose minTier exceeds its maxTier accepts nothing."
+    },
+    {
+      "file": "invalid/ingredient-unsatisfiable.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-5",
+      "note": "A filter no item in the catalogue matches — a misspelt element makes a recipe impossible to craft."
+    },
+    {
+      "file": "invalid/mastered-without-progression.json",
+      "expect": "invalid",
+      "layer": "semantic",
+      "rule": "SEM-5",
+      "note": "A mastered ingredient whose only accepted item has no progression, so it can never be mastered."
+    }
+  ]
 }

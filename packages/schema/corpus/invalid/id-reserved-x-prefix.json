@@ -1,0 +1,12 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "items": {
+    "x-stick": {
+      "name": "Stick",
+      "category": "material"
+    }
+  }
+}

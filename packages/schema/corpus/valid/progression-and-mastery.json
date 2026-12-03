@@ -1,0 +1,98 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "items": {
+    "wand": {
+      "name": "Wand",
+      "category": "equipment",
+      "tier": 1,
+      "stats": {
+        "magic-damage": 5
+      },
+      "progression": {
+        "levels": [
+          {
+            "xp": 80,
+            "stats": {
+              "magic-damage": 1
+            }
+          },
+          {
+            "xp": 160,
+            "unlocks": [
+              "augment-slot"
+            ]
+          }
+        ]
+      }
+    },
+    "core": {
+      "name": "Ember Core",
+      "category": "material",
+      "material": {
+        "slot": "core"
+      },
+      "element": "fire",
+      "tier": 1,
+      "stats": {
+        "fire-damage": 5
+      }
+    },
+    "great-wand": {
+      "name": "Great Wand",
+      "category": "equipment",
+      "tier": 2,
+      "stats": {
+        "magic-damage": 5
+      },
+      "progression": {
+        "levels": [
+          {
+            "xp": 80,
+            "stats": {
+              "magic-damage": 1
+            }
+          },
+          {
+            "xp": 160,
+            "unlocks": [
+              "augment-slot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "recipes": {
+    "temper": {
+      "output": {
+        "item": "great-wand"
+      },
+      "combineStats": true,
+      "ingredients": {
+        "old": {
+          "items": [
+            "wand"
+          ],
+          "mastered": true
+        },
+        "cores": {
+          "filter": {
+            "slot": "core",
+            "element": "fire"
+          },
+          "quantity": 3
+        },
+        "extra": {
+          "filter": {
+            "minTier": 2,
+            "maxTier": 2
+          },
+          "optional": true
+        }
+      }
+    }
+  }
+}

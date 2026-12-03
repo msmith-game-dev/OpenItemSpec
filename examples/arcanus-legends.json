@@ -1,0 +1,970 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Arcanus Legends — items, wands, recipes and loot",
+    "version": "2026.12.03",
+    "description": "Arcanus Legends' item content as planned in docs/game_design/living_village.md (2026-12-03): today's items plus the tier 1 and tier 2 material roster, per-tier wand XP tables, wand recipes, and independent-roll loot tables. Numbers are tuning, not invariants."
+  },
+  "currencies": {
+    "magic-crystal": {
+      "name": "Magic Crystal",
+      "description": "The universal currency: recipes, runes, services, the merchant."
+    }
+  },
+  "items": {
+    "basic-wood": {
+      "name": "Basic Wood",
+      "category": "material",
+      "tier": 1,
+      "element": "magic",
+      "stack": 99,
+      "material": {
+        "slot": "base"
+      },
+      "stats": {
+        "magic-damage": 2
+      },
+      "description": "Wand body. Treants, Eldros and Library chests.",
+      "price": {
+        "currency": "magic-crystal",
+        "sell": 2,
+        "buy": 8
+      }
+    },
+    "fire-wood": {
+      "name": "Fire Wood",
+      "category": "material",
+      "tier": 1,
+      "element": "fire",
+      "stack": 99,
+      "material": {
+        "slot": "base"
+      },
+      "stats": {
+        "fire-damage": 2
+      },
+      "description": "Wand body with a fire grain. Imps.",
+      "price": {
+        "currency": "magic-crystal",
+        "sell": 2,
+        "buy": 10
+      }
+    },
+    "fire-i": {
+      "name": "Fire I",
+      "category": "material",
+      "tier": 1,
+      "element": "fire",
+      "stack": 99,
+      "material": {
+        "slot": "core"
+      },
+      "stats": {
+        "fire-damage": 5
+      },
+      "description": "Common fire core. Imps (35%).",
+      "price": {
+        "currency": "magic-crystal",
+        "sell": 3
+      }
+    },
+    "nature-i": {
+      "name": "Nature I",
+      "category": "material",
+      "tier": 1,
+      "element": "nature",
+      "stack": 99,
+      "material": {
+        "slot": "core"
+      },
+      "stats": {
+        "nature-damage": 5
+      },
+      "description": "Common nature core. Treants and Eldros.",
+      "price": {
+        "currency": "magic-crystal",
+        "sell": 3
+      }
+    },
+    "static-i": {
+      "name": "Static I",
+      "category": "material",
+      "tier": 1,
+      "element": "lightning",
+      "stack": 99,
+      "material": {
+        "slot": "core"
+      },
+      "stats": {
+        "lightning-damage": 5
+      },
+      "description": "Rare lightning core. Imps (5%) until Floating Quills exist.",
+      "price": {
+        "currency": "magic-crystal",
+        "sell": 4
+      }
+    },
+    "ink-ribbon": {
+      "name": "Ink Ribbon",
+      "category": "material",
+      "tier": 1,
+      "element": "magic",
+      "stack": 99,
+      "material": {
+        "slot": "augment"
+      },
+      "stats": {
+        "mana": 5
+      },
+      "description": "Optional third slot. Library chests.",
+      "price": {
+        "currency": "magic-crystal",
+        "sell": 5
+      }
+    },
+    "archive-seal-fragment": {
+      "name": "Archive Seal Fragment",
+      "category": "material",
+      "tier": 1,
+      "element": "lightning",
+      "stack": 9,
+      "material": {
+        "slot": "relic"
+      },
+      "stats": {
+        "lightning-damage": 4
+      },
+      "description": "Dropped by the Static Archivist. Makes the Thunder Wand.",
+      "tags": [
+        "boss-piece"
+      ]
+    },
+    "rimewood": {
+      "name": "Rimewood",
+      "category": "material",
+      "tier": 2,
+      "element": "ice",
+      "stack": 99,
+      "material": {
+        "slot": "base"
+      },
+      "stats": {
+        "ice-damage": 3
+      },
+      "description": "Frozen roots in Stillwater; chests and the Rimeworm.",
+      "price": {
+        "currency": "magic-crystal",
+        "sell": 4
+      }
+    },
+    "frost-i": {
+      "name": "Frost I",
+      "category": "material",
+      "tier": 2,
+      "element": "ice",
+      "stack": 99,
+      "material": {
+        "slot": "core"
+      },
+      "stats": {
+        "ice-damage": 5
+      },
+      "description": "Common ice core. Wisps and Phantoms.",
+      "price": {
+        "currency": "magic-crystal",
+        "sell": 4
+      }
+    },
+    "frost-ii": {
+      "name": "Frost II",
+      "category": "material",
+      "tier": 2,
+      "element": "ice",
+      "stack": 99,
+      "material": {
+        "slot": "core"
+      },
+      "stats": {
+        "ice-damage": 9
+      },
+      "description": "Rare ice core. Whelps and Worms.",
+      "tags": [
+        "rare"
+      ],
+      "price": {
+        "currency": "magic-crystal",
+        "sell": 8
+      }
+    },
+    "glare-lens": {
+      "name": "Glare Lens",
+      "category": "material",
+      "tier": 2,
+      "element": "ice",
+      "stack": 99,
+      "material": {
+        "slot": "augment"
+      },
+      "stats": {
+        "crit-chance": 3
+      },
+      "description": "Glare Bats.",
+      "price": {
+        "currency": "magic-crystal",
+        "sell": 6
+      }
+    },
+    "rime-silk": {
+      "name": "Rime Silk",
+      "category": "material",
+      "tier": 2,
+      "element": "ice",
+      "stack": 99,
+      "material": {
+        "slot": "augment"
+      },
+      "stats": {
+        "cast-speed": 5
+      },
+      "description": "Crawlers and Egg Sacs. cast-speed is an integer percentage in Arcanus.",
+      "price": {
+        "currency": "magic-crystal",
+        "sell": 6
+      }
+    },
+    "matriarchs-crown-crystal": {
+      "name": "Matriarch's Crown Crystal",
+      "category": "material",
+      "tier": 2,
+      "element": "ice",
+      "stack": 9,
+      "material": {
+        "slot": "relic"
+      },
+      "stats": {
+        "ice-damage": 6
+      },
+      "description": "Dropped by the Rime Matriarch. Makes the Frost Wand.",
+      "tags": [
+        "boss-piece"
+      ]
+    },
+    "hoarwyrm-heartfrost": {
+      "name": "Hoarwyrm Heartfrost",
+      "category": "material",
+      "tier": 2,
+      "element": "ice",
+      "stack": 9,
+      "material": {
+        "slot": "relic"
+      },
+      "stats": {
+        "ice-damage": 10
+      },
+      "description": "Dropped by the Hoarwyrm. Tier 2 mastery recipes.",
+      "tags": [
+        "boss-piece"
+      ]
+    },
+    "basic-wand": {
+      "name": "Basic Wand",
+      "description": "The first wand. Levels grant +1 magic damage.",
+      "category": "equipment",
+      "tags": [
+        "wand"
+      ],
+      "tier": 1,
+      "element": "magic",
+      "stats": {
+        "magic-damage": 5
+      },
+      "progression": {
+        "levels": [
+          {
+            "xp": 80,
+            "stats": {
+              "magic-damage": 1,
+              "mana": 4
+            }
+          },
+          {
+            "xp": 160,
+            "stats": {
+              "magic-damage": 1,
+              "mana": 4
+            },
+            "unlocks": [
+              "augment-slot"
+            ]
+          }
+        ]
+      }
+    },
+    "flame-wand": {
+      "name": "Flame Wand",
+      "description": "Tier 1 fire wand.",
+      "category": "equipment",
+      "tags": [
+        "wand"
+      ],
+      "tier": 1,
+      "element": "fire",
+      "stats": {
+        "magic-damage": 8
+      },
+      "progression": {
+        "levels": [
+          {
+            "xp": 80,
+            "stats": {
+              "fire-damage": 2,
+              "mana": 4
+            }
+          },
+          {
+            "xp": 160,
+            "stats": {
+              "fire-damage": 2,
+              "mana": 4
+            },
+            "unlocks": [
+              "augment-slot"
+            ]
+          }
+        ]
+      }
+    },
+    "grove-wand": {
+      "name": "Grove Wand",
+      "description": "Tier 1 nature wand (was NatureWand).",
+      "category": "equipment",
+      "tags": [
+        "wand"
+      ],
+      "tier": 1,
+      "element": "nature",
+      "stats": {
+        "magic-damage": 8
+      },
+      "progression": {
+        "levels": [
+          {
+            "xp": 80,
+            "stats": {
+              "nature-damage": 2,
+              "mana": 4
+            }
+          },
+          {
+            "xp": 160,
+            "stats": {
+              "nature-damage": 2,
+              "mana": 4
+            },
+            "unlocks": [
+              "augment-slot"
+            ]
+          }
+        ]
+      }
+    },
+    "thunder-wand": {
+      "name": "Thunder Wand",
+      "description": "Tier 1 lightning wand; needs the Archive Seal Fragment.",
+      "category": "equipment",
+      "tags": [
+        "wand"
+      ],
+      "tier": 1,
+      "element": "lightning",
+      "stats": {
+        "magic-damage": 8
+      },
+      "progression": {
+        "levels": [
+          {
+            "xp": 80,
+            "stats": {
+              "lightning-damage": 2,
+              "mana": 4
+            }
+          },
+          {
+            "xp": 160,
+            "stats": {
+              "lightning-damage": 2,
+              "mana": 4
+            },
+            "unlocks": [
+              "augment-slot"
+            ]
+          }
+        ]
+      }
+    },
+    "frost-wand": {
+      "name": "Frost Wand",
+      "description": "Tier 2 ice wand; needs the Matriarch's Crown Crystal.",
+      "category": "equipment",
+      "tags": [
+        "wand"
+      ],
+      "tier": 2,
+      "element": "ice",
+      "stats": {
+        "magic-damage": 12
+      },
+      "progression": {
+        "levels": [
+          {
+            "xp": 120,
+            "stats": {
+              "ice-damage": 2,
+              "mana": 4
+            }
+          },
+          {
+            "xp": 220,
+            "stats": {
+              "ice-damage": 2,
+              "mana": 4
+            },
+            "unlocks": [
+              "augment-slot"
+            ]
+          },
+          {
+            "xp": 340,
+            "stats": {
+              "ice-damage": 2,
+              "mana": 4
+            }
+          }
+        ]
+      }
+    },
+    "tempered-flame-wand": {
+      "name": "Tempered Flame Wand",
+      "description": "A mastered Flame Wand, tempered at the Forge.",
+      "category": "equipment",
+      "tags": [
+        "wand"
+      ],
+      "tier": 2,
+      "element": "fire",
+      "stats": {
+        "magic-damage": 12
+      },
+      "progression": {
+        "levels": [
+          {
+            "xp": 120,
+            "stats": {
+              "fire-damage": 2,
+              "mana": 4
+            }
+          },
+          {
+            "xp": 220,
+            "stats": {
+              "fire-damage": 2,
+              "mana": 4
+            },
+            "unlocks": [
+              "augment-slot"
+            ]
+          },
+          {
+            "xp": 340,
+            "stats": {
+              "fire-damage": 2,
+              "mana": 4
+            }
+          }
+        ]
+      }
+    },
+    "health-potion": {
+      "name": "Health Potion",
+      "category": "consumable",
+      "stack": 20,
+      "price": {
+        "currency": "magic-crystal",
+        "buy": 12,
+        "sell": 3
+      },
+      "x-arcanus-restore": {
+        "health": 40
+      }
+    },
+    "mana-potion": {
+      "name": "Mana Potion",
+      "category": "consumable",
+      "stack": 20,
+      "price": {
+        "currency": "magic-crystal",
+        "buy": 12,
+        "sell": 3
+      },
+      "x-arcanus-restore": {
+        "mana": 40
+      }
+    },
+    "bread": {
+      "name": "Bread",
+      "category": "consumable",
+      "stack": 20,
+      "price": {
+        "currency": "magic-crystal",
+        "buy": 4,
+        "sell": 1
+      },
+      "x-arcanus-restore": {
+        "health": 10
+      }
+    },
+    "spellbook": {
+      "name": "Spellbook",
+      "category": "key",
+      "description": "Collected in the tutorial cave (quest objective item)."
+    },
+    "door-key": {
+      "name": "Door Key",
+      "category": "key"
+    },
+    "archive-key": {
+      "name": "Archive Key",
+      "category": "key"
+    },
+    "sluice-key": {
+      "name": "Sluice Key",
+      "category": "key",
+      "description": "Stillwater: opens the sluice gate."
+    },
+    "wellspring-shard": {
+      "name": "Wellspring Shard",
+      "category": "key",
+      "description": "The Hoarwyrm's reward."
+    }
+  },
+  "recipes": {
+    "basic-wand": {
+      "output": {
+        "item": "basic-wand"
+      },
+      "station": "x-arcanus-station:mayors-workbench",
+      "combineStats": true,
+      "costs": {
+        "magic-crystal": 15
+      },
+      "ingredients": {
+        "base": {
+          "items": [
+            "basic-wood"
+          ]
+        },
+        "core": {
+          "items": [
+            "fire-i",
+            "nature-i"
+          ]
+        }
+      }
+    },
+    "flame-wand": {
+      "output": {
+        "item": "flame-wand"
+      },
+      "station": "x-arcanus-station:mayors-workbench",
+      "combineStats": true,
+      "costs": {
+        "magic-crystal": 25
+      },
+      "ingredients": {
+        "base": {
+          "filter": {
+            "slot": "base",
+            "maxTier": 1
+          }
+        },
+        "core": {
+          "items": [
+            "fire-i"
+          ],
+          "quantity": 2
+        },
+        "augment": {
+          "filter": {
+            "slot": "augment",
+            "maxTier": 1
+          },
+          "optional": true,
+          "description": "Opens with the wand's augment slot."
+        }
+      }
+    },
+    "grove-wand": {
+      "output": {
+        "item": "grove-wand"
+      },
+      "station": "x-arcanus-station:mayors-workbench",
+      "combineStats": true,
+      "costs": {
+        "magic-crystal": 25
+      },
+      "ingredients": {
+        "base": {
+          "filter": {
+            "slot": "base",
+            "maxTier": 1
+          }
+        },
+        "core": {
+          "items": [
+            "nature-i"
+          ],
+          "quantity": 2
+        },
+        "augment": {
+          "filter": {
+            "slot": "augment",
+            "maxTier": 1
+          },
+          "optional": true,
+          "description": "Opens with the wand's augment slot."
+        }
+      }
+    },
+    "thunder-wand": {
+      "output": {
+        "item": "thunder-wand"
+      },
+      "station": "x-arcanus-station:mayors-workbench",
+      "combineStats": true,
+      "costs": {
+        "magic-crystal": 40
+      },
+      "ingredients": {
+        "base": {
+          "filter": {
+            "slot": "base",
+            "maxTier": 1
+          }
+        },
+        "core": {
+          "items": [
+            "static-i"
+          ],
+          "quantity": 2
+        },
+        "relic": {
+          "items": [
+            "archive-seal-fragment"
+          ]
+        },
+        "augment": {
+          "filter": {
+            "slot": "augment",
+            "maxTier": 1
+          },
+          "optional": true,
+          "description": "Opens with the wand's augment slot."
+        }
+      }
+    },
+    "frost-wand": {
+      "output": {
+        "item": "frost-wand"
+      },
+      "station": "x-arcanus-station:forge",
+      "combineStats": true,
+      "costs": {
+        "magic-crystal": 100
+      },
+      "description": "A mastered tier 1 wand in the wand slot starts the new wand at level 2 in Arcanus (game rule).",
+      "ingredients": {
+        "base": {
+          "items": [
+            "rimewood"
+          ],
+          "quantity": 2
+        },
+        "core": {
+          "filter": {
+            "slot": "core",
+            "element": "ice",
+            "minTier": 2
+          },
+          "quantity": 2
+        },
+        "relic": {
+          "items": [
+            "matriarchs-crown-crystal"
+          ]
+        },
+        "wand": {
+          "filter": {
+            "category": "equipment",
+            "tags": [
+              "wand"
+            ],
+            "maxTier": 1
+          },
+          "mastered": true,
+          "optional": true
+        },
+        "augment": {
+          "filter": {
+            "slot": "augment"
+          },
+          "optional": true
+        }
+      }
+    },
+    "temper-flame-wand": {
+      "name": "Temper: Flame Wand",
+      "output": {
+        "item": "tempered-flame-wand"
+      },
+      "station": "x-arcanus-station:forge",
+      "costs": {
+        "magic-crystal": 60
+      },
+      "ingredients": {
+        "wand": {
+          "items": [
+            "flame-wand"
+          ],
+          "mastered": true
+        },
+        "core": {
+          "filter": {
+            "slot": "core",
+            "element": "fire"
+          },
+          "quantity": 3
+        }
+      }
+    }
+  },
+  "lootTables": {
+    "imp": {
+      "name": "Imp (swarm)",
+      "entries": [
+        {
+          "item": "fire-wood",
+          "chance": 0.15
+        },
+        {
+          "item": "fire-i",
+          "chance": 0.35
+        },
+        {
+          "item": "static-i",
+          "chance": 0.05
+        },
+        {
+          "currency": "magic-crystal",
+          "chance": 0.7,
+          "quantity": {
+            "min": 1,
+            "max": 3
+          }
+        }
+      ]
+    },
+    "treant": {
+      "name": "Treant (standard)",
+      "entries": [
+        {
+          "item": "basic-wood",
+          "chance": 0.25
+        },
+        {
+          "item": "nature-i",
+          "chance": 0.4
+        },
+        {
+          "item": "ink-ribbon",
+          "chance": 0.1
+        },
+        {
+          "currency": "magic-crystal",
+          "chance": 0.9,
+          "quantity": {
+            "min": 2,
+            "max": 5
+          }
+        }
+      ]
+    },
+    "eldros": {
+      "name": "Eldros (heavy)",
+      "entries": [
+        {
+          "item": "basic-wood",
+          "chance": 0.4
+        },
+        {
+          "item": "nature-i",
+          "chance": 0.6
+        },
+        {
+          "item": "static-i",
+          "chance": 0.2
+        },
+        {
+          "currency": "magic-crystal",
+          "chance": 1,
+          "quantity": {
+            "min": 4,
+            "max": 8
+          }
+        }
+      ]
+    },
+    "static-archivist": {
+      "name": "Static Archivist (final boss)",
+      "entries": [
+        {
+          "item": "static-i",
+          "quantity": 3
+        },
+        {
+          "item": "archive-seal-fragment"
+        },
+        {
+          "table": "library-augments"
+        },
+        {
+          "currency": "magic-crystal",
+          "quantity": {
+            "min": 120,
+            "max": 160
+          }
+        }
+      ]
+    },
+    "library-augments": {
+      "entries": [
+        {
+          "item": "ink-ribbon"
+        }
+      ]
+    },
+    "library-chest": {
+      "name": "Library chest",
+      "description": "The design's '1 base or augment 60%' is a pick-one; 0.1-draft has independent entries only, so it is approximated by two.",
+      "entries": [
+        {
+          "item": "basic-wood",
+          "chance": 0.4
+        },
+        {
+          "item": "ink-ribbon",
+          "chance": 0.3
+        },
+        {
+          "item": "fire-i",
+          "chance": 0.3
+        },
+        {
+          "item": "nature-i",
+          "chance": 0.3
+        },
+        {
+          "currency": "magic-crystal",
+          "quantity": {
+            "min": 10,
+            "max": 20
+          }
+        },
+        {
+          "item": "bread"
+        },
+        {
+          "item": "health-potion"
+        }
+      ]
+    },
+    "frost-wisp": {
+      "name": "Frost Wisp (swarm)",
+      "entries": [
+        {
+          "item": "rimewood",
+          "chance": 0.15
+        },
+        {
+          "item": "frost-i",
+          "chance": 0.35
+        },
+        {
+          "item": "frost-ii",
+          "chance": 0.05
+        },
+        {
+          "currency": "magic-crystal",
+          "chance": 0.7,
+          "quantity": {
+            "min": 1,
+            "max": 3
+          }
+        }
+      ]
+    },
+    "rime-matriarch": {
+      "name": "Rime Matriarch (mini boss)",
+      "entries": [
+        {
+          "item": "frost-i",
+          "quantity": 3
+        },
+        {
+          "item": "matriarchs-crown-crystal"
+        },
+        {
+          "currency": "magic-crystal",
+          "quantity": {
+            "min": 40,
+            "max": 60
+          }
+        }
+      ]
+    },
+    "stillwater-augments": {
+      "entries": [
+        {
+          "item": "glare-lens",
+          "chance": 0.5
+        },
+        {
+          "item": "rime-silk",
+          "chance": 0.5
+        }
+      ]
+    },
+    "hoarwyrm": {
+      "name": "Hoarwyrm (final boss)",
+      "entries": [
+        {
+          "item": "frost-ii",
+          "quantity": 3
+        },
+        {
+          "item": "hoarwyrm-heartfrost"
+        },
+        {
+          "table": "stillwater-augments"
+        },
+        {
+          "currency": "magic-crystal",
+          "quantity": {
+            "min": 120,
+            "max": 160
+          }
+        }
+      ]
+    }
+  },
+  "x-arcanus-generated-namespace": "Arcanus.Items.Generated"
+}

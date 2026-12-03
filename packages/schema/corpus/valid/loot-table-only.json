@@ -1,0 +1,24 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "currencies": {
+    "gold": {
+      "name": "Gold"
+    }
+  },
+  "lootTables": {
+    "purse": {
+      "entries": [
+        {
+          "currency": "gold",
+          "quantity": {
+            "min": 1,
+            "max": 5
+          }
+        }
+      ]
+    }
+  }
+}

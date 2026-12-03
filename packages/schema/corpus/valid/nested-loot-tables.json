@@ -1,0 +1,84 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "currencies": {
+    "gold": {
+      "name": "Gold"
+    }
+  },
+  "items": {
+    "wood": {
+      "name": "Wood",
+      "category": "material",
+      "material": {
+        "slot": "base"
+      },
+      "tier": 1,
+      "stats": {
+        "magic-damage": 2
+      }
+    },
+    "core": {
+      "name": "Ember Core",
+      "category": "material",
+      "material": {
+        "slot": "core"
+      },
+      "element": "fire",
+      "tier": 1,
+      "stats": {
+        "fire-damage": 5
+      }
+    }
+  },
+  "lootTables": {
+    "boss": {
+      "entries": [
+        {
+          "table": "common",
+          "quantity": 3
+        },
+        {
+          "table": "rare",
+          "chance": 0.25
+        },
+        {
+          "currency": "gold",
+          "quantity": {
+            "min": 100,
+            "max": 100
+          }
+        }
+      ]
+    },
+    "common": {
+      "entries": [
+        {
+          "item": "wood",
+          "chance": 0.5
+        },
+        {
+          "item": "core",
+          "chance": 0.35,
+          "quantity": {
+            "min": 1,
+            "max": 2
+          }
+        }
+      ]
+    },
+    "rare": {
+      "entries": [
+        {
+          "table": "common"
+        },
+        {
+          "item": "core",
+          "chance": 1
+        }
+      ]
+    }
+  }
+}

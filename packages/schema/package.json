@@ -1,8 +1,7 @@
 {
   "name": "@openitem/schema",
-  "version": "0.0.0",
-  "private": true,
-  "description": "The normative JSON Schema and specification prose for the OpenItemSpec item document format. Not yet written.",
+  "version": "0.1.0-draft.0",
+  "description": "The normative JSON Schema, exports declaration and specification prose for the OpenItemSpec item document format.",
   "license": "Apache-2.0",
   "author": "Arctic Flame Games Ltd",
   "keywords": [
@@ -18,9 +17,20 @@
     "directory": "packages/schema"
   },
   "files": [
+    "openitem-0.1-draft.schema.json",
+    "openitem-0.1-draft.exports.json",
     "SPECIFICATION.md",
     "corpus",
     "LICENSE",
     "NOTICE"
-  ]
+  ],
+  "exports": {
+    "./0.1-draft": "./openitem-0.1-draft.schema.json",
+    "./0.1-draft/exports": "./openitem-0.1-draft.exports.json",
+    "./corpus": "./corpus/index.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
+

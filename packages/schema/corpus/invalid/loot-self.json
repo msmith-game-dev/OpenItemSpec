@@ -1,0 +1,32 @@
+{
+  "openitem": "0.1-draft",
+  "info": {
+    "title": "Corpus"
+  },
+  "items": {
+    "wood": {
+      "name": "Wood",
+      "category": "material",
+      "material": {
+        "slot": "base"
+      },
+      "tier": 1,
+      "stats": {
+        "magic-damage": 2
+      }
+    }
+  },
+  "lootTables": {
+    "a": {
+      "entries": [
+        {
+          "item": "wood"
+        },
+        {
+          "table": "a",
+          "chance": 0.5
+        }
+      ]
+    }
+  }
+}
