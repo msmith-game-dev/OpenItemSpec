@@ -1,0 +1,42 @@
+{
+  "name": "@openitem/generators",
+  "version": "0.1.0-draft.0",
+  "description": "Code generators for OpenItemSpec item documents. First target: self-contained Unity C#.",
+  "license": "Apache-2.0",
+  "author": "Arctic Flame Games Ltd",
+  "type": "module",
+  "keywords": [
+    "openitem",
+    "items",
+    "gamedev"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msmith-game-dev/OpenItemSpec.git",
+    "directory": "packages/generators"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "templates",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@openitem/core": "workspace:*",
+    "handlebars": "^4.7.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

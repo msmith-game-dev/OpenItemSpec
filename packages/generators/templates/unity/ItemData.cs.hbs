@@ -1,0 +1,358 @@
+{{> header}}
+using System;
+using System.Collections.Generic;
+
+namespace {{namespace}}
+{
+    /// <summary>
+    /// A reference to an entity another specification (or the game) defines, carried as data
+    /// (OpenGameSpec ADR-0004): never a symbol from another generator's output.
+    /// </summary>
+    public readonly struct EntityRef
+    {
+        /// <summary>No reference.</summary>
+        public static readonly EntityRef None = default;
+
+        /// <summary>The kind (<c>npc-service</c>, <c>x-arcanus-station</c>), or null for an unqualified, opaque value.</summary>
+        public readonly string Kind;
+        /// <summary>The id after the kind, or the whole opaque value.</summary>
+        public readonly string Id;
+        /// <summary>The reference exactly as written in the document.</summary>
+        public readonly string Raw;
+
+        public EntityRef(string kind, string id, string raw)
+        {
+            Kind = kind;
+            Id = id;
+            Raw = raw;
+        }
+
+        /// <summary>True when the document gave a reference.</summary>
+        public bool IsPresent => Raw != null;
+
+        /// <summary>True for a vendor kind (<c>x-</c>): the game's own content.</summary>
+        public bool IsVendor => Kind != null && Kind.StartsWith("x-", StringComparison.Ordinal);
+
+        public override string ToString() => Raw ?? string.Empty;
+    }
+
+    /// <summary>
+    /// A vendor <c>x-</c> extension, carried as canonical JSON text. Never interpreted by generated
+    /// code: it is here so the game's own code can read it.
+    /// </summary>
+    public sealed class ItemExtension
+    {
+        public readonly string Key;
+        /// <summary>Canonical JSON: object keys sorted at every depth.</summary>
+        public readonly string Json;
+
+        public ItemExtension(string key, string json)
+        {
+            Key = key;
+            Json = json;
+        }
+    }
+
+    /// <summary>A flat stat contribution (ADR-0005). Lists of these are sorted by name.</summary>
+    public readonly struct ItemStat
+    {
+        public readonly string Name;
+        public readonly double Value;
+
+        public ItemStat(string name, double value)
+        {
+            Name = name;
+            Value = value;
+        }
+
+        public override string ToString() => Name + " " + Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>Base prices in one currency. <c>Buy</c> is what a merchant charges the player; <c>Sell</c> is what a merchant pays.</summary>
+    public sealed class ItemPrice
+    {
+        public readonly string Currency;
+        public readonly bool HasBuy;
+        public readonly int Buy;
+        public readonly bool HasSell;
+        public readonly int Sell;
+
+        public ItemPrice(string currency, bool hasBuy, int buy, bool hasSell, int sell)
+        {
+            Currency = currency;
+            HasBuy = hasBuy;
+            Buy = buy;
+            HasSell = hasSell;
+            Sell = sell;
+        }
+    }
+
+    /// <summary>A level above 1 (ADR-0007).</summary>
+    public sealed class ItemLevel
+    {
+        /// <summary>Experience from the previous level to this one. Per level, not cumulative.</summary>
+        public readonly int Xp;
+        /// <summary>Added to the item's stats on reaching this level.</summary>
+        public readonly IReadOnlyList<ItemStat> Stats;
+        /// <summary>Features the game enables at this level. Sorted.</summary>
+        public readonly IReadOnlyList<string> Unlocks;
+
+        public ItemLevel(int xp, ItemStat[] stats, string[] unlocks)
+        {
+            Xp = xp;
+            Stats = Array.AsReadOnly(stats);
+            Unlocks = Array.AsReadOnly(unlocks);
+        }
+    }
+
+    /// <summary>A currency: counted, not carried.</summary>
+    public sealed class CurrencyData
+    {
+        public readonly string Id;
+        public readonly string Name;
+        public readonly string Description;
+        public readonly IReadOnlyList<ItemExtension> Extensions;
+
+        public CurrencyData(string id, string name, string description, ItemExtension[] extensions)
+        {
+            Id = id;
+            Name = name;
+            Description = description;
+            Extensions = Array.AsReadOnly(extensions);
+        }
+    }
+
+    /// <summary>An item definition. Never a particular copy of an item (ADR-0002).</summary>
+    public sealed class ItemData
+    {
+        public readonly string Id;
+        public readonly string Name;
+        public readonly string Description;
+        public readonly string Category;
+        /// <summary>Sorted.</summary>
+        public readonly IReadOnlyList<string> Tags;
+        public readonly bool HasTier;
+        /// <summary>Meaningful only when <see cref="HasTier"/>.</summary>
+        public readonly int Tier;
+        /// <summary>Null when the document gives none.</summary>
+        public readonly string Element;
+        /// <summary>The maximum stack size; 1 means the item does not stack.</summary>
+        public readonly int Stack;
+        /// <summary>Null when the item is not traded.</summary>
+        public readonly ItemPrice Price;
+        /// <summary>The item's own stats, sorted by name. For a material, what it contributes to a combineStats recipe.</summary>
+        public readonly IReadOnlyList<ItemStat> Stats;
+        /// <summary>The material slot this item fills, or null when it is not a material.</summary>
+        public readonly string MaterialSlot;
+        /// <summary>Levels above 1, in order. Empty when the item has no progression.</summary>
+        public readonly IReadOnlyList<ItemLevel> Levels;
+        public readonly IReadOnlyList<ItemExtension> Extensions;
+
+        public ItemData(
+            string id, string name, string description, string category, string[] tags, bool hasTier, int tier,
+            string element, int stack, ItemPrice price, ItemStat[] stats, string materialSlot, ItemLevel[] levels,
+            ItemExtension[] extensions)
+        {
+            Id = id;
+            Name = name;
+            Description = description;
+            Category = category;
+            Tags = Array.AsReadOnly(tags);
+            HasTier = hasTier;
+            Tier = tier;
+            Element = element;
+            Stack = stack;
+            Price = price;
+            Stats = Array.AsReadOnly(stats);
+            MaterialSlot = materialSlot;
+            Levels = Array.AsReadOnly(levels);
+            Extensions = Array.AsReadOnly(extensions);
+        }
+
+        public bool IsStackable => Stack > 1;
+        public bool IsMaterial => MaterialSlot != null;
+        public bool HasProgression => Levels.Count > 0;
+        /// <summary><c>Levels.Count + 1</c>. An item at this level is mastered.</summary>
+        public int MaxLevel => Levels.Count + 1;
+
+        public bool HasTag(string tag)
+        {
+            for (var i = 0; i < Tags.Count; i++)
+            {
+                if (string.Equals(Tags[i], tag, StringComparison.Ordinal)) return true;
+            }
+            return false;
+        }
+
+        public override string ToString() => Id;
+    }
+
+    /// <summary>What an ingredient filter requires. Every property present must hold.</summary>
+    public sealed class IngredientFilter
+    {
+        public readonly string Category;
+        public readonly string Slot;
+        public readonly string Element;
+        public readonly bool HasMinTier;
+        public readonly int MinTier;
+        public readonly bool HasMaxTier;
+        public readonly int MaxTier;
+        /// <summary>The item must carry every one. Sorted.</summary>
+        public readonly IReadOnlyList<string> Tags;
+
+        public IngredientFilter(string category, string slot, string element, bool hasMinTier, int minTier, bool hasMaxTier, int maxTier, string[] tags)
+        {
+            Category = category;
+            Slot = slot;
+            Element = element;
+            HasMinTier = hasMinTier;
+            MinTier = minTier;
+            HasMaxTier = hasMaxTier;
+            MaxTier = maxTier;
+            Tags = Array.AsReadOnly(tags);
+        }
+    }
+
+    /// <summary>One slot of a recipe.</summary>
+    public sealed class IngredientData
+    {
+        /// <summary>The slot id, local to its recipe.</summary>
+        public readonly string Id;
+        public readonly string Description;
+        /// <summary>Accepted item ids, in authored order; empty when <see cref="Filter"/> is set.</summary>
+        public readonly IReadOnlyList<string> Items;
+        /// <summary>Null when <see cref="Items"/> is used.</summary>
+        public readonly IngredientFilter Filter;
+        /// <summary>How many are consumed, from one offered stack.</summary>
+        public readonly int Quantity;
+        public readonly bool Optional;
+        /// <summary>When true, the offered copy must be at its maximum level.</summary>
+        public readonly bool Mastered;
+        public readonly IReadOnlyList<ItemExtension> Extensions;
+
+        public IngredientData(string id, string description, string[] items, IngredientFilter filter, int quantity, bool optional, bool mastered, ItemExtension[] extensions)
+        {
+            Id = id;
+            Description = description;
+            Items = Array.AsReadOnly(items);
+            Filter = filter;
+            Quantity = quantity;
+            Optional = optional;
+            Mastered = mastered;
+            Extensions = Array.AsReadOnly(extensions);
+        }
+    }
+
+    /// <summary>An amount of one currency.</summary>
+    public readonly struct CurrencyCost
+    {
+        public readonly string Currency;
+        public readonly int Amount;
+
+        public CurrencyCost(string currency, int amount)
+        {
+            Currency = currency;
+            Amount = amount;
+        }
+    }
+
+    /// <summary>A recipe: ingredients and currency in, an item out.</summary>
+    public sealed class RecipeData
+    {
+        public readonly string Id;
+        /// <summary>Null when the recipe goes by its output's name.</summary>
+        public readonly string Name;
+        public readonly string Description;
+        public readonly string OutputItem;
+        public readonly int OutputQuantity;
+        /// <summary>Sorted by slot id.</summary>
+        public readonly IReadOnlyList<IngredientData> Ingredients;
+        /// <summary>Sorted by currency id.</summary>
+        public readonly IReadOnlyList<CurrencyCost> Costs;
+        /// <summary>Where it is crafted; <see cref="EntityRef.IsPresent"/> is false when the document names none.</summary>
+        public readonly EntityRef Station;
+        /// <summary>When true, the crafted item's stats include its consumed ingredients' stats (ADR-0005).</summary>
+        public readonly bool CombineStats;
+        public readonly IReadOnlyList<ItemExtension> Extensions;
+
+        public RecipeData(
+            string id, string name, string description, string outputItem, int outputQuantity, IngredientData[] ingredients,
+            CurrencyCost[] costs, EntityRef station, bool combineStats, ItemExtension[] extensions)
+        {
+            Id = id;
+            Name = name;
+            Description = description;
+            OutputItem = outputItem;
+            OutputQuantity = outputQuantity;
+            Ingredients = Array.AsReadOnly(ingredients);
+            Costs = Array.AsReadOnly(costs);
+            Station = station;
+            CombineStats = combineStats;
+            Extensions = Array.AsReadOnly(extensions);
+        }
+
+        /// <summary>The ingredient with this slot id, or null.</summary>
+        public IngredientData Ingredient(string slotId)
+        {
+            for (var i = 0; i < Ingredients.Count; i++)
+            {
+                if (string.Equals(Ingredients[i].Id, slotId, StringComparison.Ordinal)) return Ingredients[i];
+            }
+            return null;
+        }
+    }
+
+    /// <summary>What a loot entry drops.</summary>
+    public enum LootDropKind
+    {
+        Item = 0,
+        Currency = 1,
+        /// <summary>A nested loot table, rolled once per unit of quantity.</summary>
+        Table = 2,
+    }
+
+    /// <summary>One independent chance in a loot table.</summary>
+    public sealed class LootEntryData
+    {
+        public readonly LootDropKind Kind;
+        /// <summary>The item, currency or nested table id.</summary>
+        public readonly string Id;
+        public readonly string Description;
+        /// <summary>In (0, 1].</summary>
+        public readonly double Chance;
+        public readonly int MinQuantity;
+        public readonly int MaxQuantity;
+        public readonly IReadOnlyList<ItemExtension> Extensions;
+
+        public LootEntryData(LootDropKind kind, string id, string description, double chance, int minQuantity, int maxQuantity, ItemExtension[] extensions)
+        {
+            Kind = kind;
+            Id = id;
+            Description = description;
+            Chance = chance;
+            MinQuantity = minQuantity;
+            MaxQuantity = maxQuantity;
+            Extensions = Array.AsReadOnly(extensions);
+        }
+    }
+
+    /// <summary>A loot table: entries rolled in order, each independently (ADR-0006).</summary>
+    public sealed class LootTableData
+    {
+        public readonly string Id;
+        public readonly string Name;
+        public readonly string Description;
+        /// <summary>Authored order: entries roll in this order.</summary>
+        public readonly IReadOnlyList<LootEntryData> Entries;
+        public readonly IReadOnlyList<ItemExtension> Extensions;
+
+        public LootTableData(string id, string name, string description, LootEntryData[] entries, ItemExtension[] extensions)
+        {
+            Id = id;
+            Name = name;
+            Description = description;
+            Entries = Array.AsReadOnly(entries);
+            Extensions = Array.AsReadOnly(extensions);
+        }
+    }
+}

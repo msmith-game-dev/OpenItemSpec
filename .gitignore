@@ -30,3 +30,7 @@ desktop.ini
 .vs/
 *.swp
 *~
+
+# .NET build output from the opt-in compile harness
+**/test/dotnet/obj/
+**/test/dotnet/bin/

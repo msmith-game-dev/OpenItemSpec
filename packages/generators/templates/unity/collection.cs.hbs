@@ -1,0 +1,31 @@
+{{> header}}
+using System;
+
+namespace {{namespace}}
+{
+    /// <summary>The id of every {{kindNoun}} in the document, as constants (OpenGameSpec kind <c>{{kind}}</c>).</summary>
+    public static class {{idClass}}
+    {
+{{#each entities}}
+        public const string {{idMemberName}} = {{{idLiteral}}};
+{{/each}}
+    }
+
+    /// <summary>Every {{kindNoun}} in the document, sorted by id. Immutable.</summary>
+    public static class {{dataClass}}
+    {
+{{#each entities}}
+        /// <summary>
+{{#each summaryLines}}
+        ///{{{this}}}
+{{/each}}
+        /// </summary>
+        public static readonly {{../dataType}} {{memberName}} = new {{../dataType}}(
+{{#each arguments}}
+            {{{this}}}
+{{/each}}
+        );
+
+{{/each}}
+    }
+}

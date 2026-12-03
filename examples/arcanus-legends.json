@@ -3,7 +3,7 @@
   "info": {
     "title": "Arcanus Legends — items, wands, recipes and loot",
     "version": "2026.12.03",
-    "description": "Arcanus Legends' item content as planned in docs/game_design/living_village.md (2026-12-03): today's items plus the tier 1 and tier 2 material roster, per-tier wand XP tables, wand recipes, and independent-roll loot tables. Numbers are tuning, not invariants."
+    "description": "Arcanus Legends' item content as planned in docs/game_design/living_village.md (December 2026): today's items plus the tier 1 and tier 2 material roster, per-tier wand XP tables, wand recipes, and independent-roll loot tables. Numbers are tuning, not invariants."
   },
   "currencies": {
     "magic-crystal": {
