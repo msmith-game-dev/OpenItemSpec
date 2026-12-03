@@ -7,8 +7,14 @@ Status: **Proposed** (awaiting `/adr-review`) · **Accepted** · **Rejected** ·
 
 | # | Title | Status | Date |
 |---|---|---|---|
-
-_No records yet._
+| [0001](0001-adopt-openquestspec-conventions.md) | Adopt OpenQuestSpec's format and toolchain conventions, recorded one by one | Proposed | 2026-12-03 |
+| [0002](0002-definitions-not-instances.md) | An item document describes item definitions, never item instances | Proposed | 2026-12-03 |
+| [0003](0003-open-stat-vocabulary.md) | Stats, categories, elements and tags are open vocabularies with recommended values | Proposed | 2026-12-03 |
+| [0004](0004-inventory-semantics.md) | Stack size, prices and currencies are data; weight, equip slots and durability are not | Proposed | 2026-12-03 |
+| [0005](0005-no-modifiers.md) | Stats are flat additive contributions; modifiers are excluded | Proposed | 2026-12-03 |
+| [0006](0006-recipes-and-loot-tables-in-scope.md) | Recipes and loot tables are kinds of this specification, with independent loot rolls | Proposed | 2026-12-03 |
+| [0007](0007-progression-is-data.md) | Item progression is data; earning XP is the game's | Proposed | 2026-12-03 |
+| [0008](0008-adopt-family-references.md) | Adopt OpenGameSpec ADR-0004 — kinds, typed references, exports, a catalogue | Proposed | 2026-12-03 |
 
 ## What belongs here
 
